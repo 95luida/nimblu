@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nimblu",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Nimblu vive sulle pagine: controlla UX, SEO, GEO, AEO e accessibilità, anche da telefono, mangia lettere e fa a botte con l'omino.",
   "permissions": [
     "storage",
@@ -34,6 +34,18 @@
         "avvio.js"
       ],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/fredoka.woff2",
+        "fonts/nunito.woff2",
+        "icon128.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "minimum_chrome_version": "138",

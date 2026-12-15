@@ -71,6 +71,8 @@ Cliccando un esempio, la pagina scorre fino all’elemento, Nimblu ci salta sopr
 
 <p align="center"><img src="docs/img/esempio-copiato.png" width="520" alt="L’icona di Instagram evidenziata e Nimblu che dice: Prova così aria-label Instagram. Copiato!"></p>
 
+<p align="center"><img src="docs/img/pannello-velocita.png" width="300" alt="Scheda Velocità: riquadro PageSpeed di Google e barre Metriche, Immagini, Codice e caricamento, Rete e server"></p>
+
 **Velocità**, come PageSpeed
 - *Misurata qui:* sul caricamento vero della pagina, nel tuo browser e senza mandare niente a nessuno: LCP (con l’elemento), CLS, FCP, TTFB, INP sui clic fatti e blocchi del thread principale;
 - *Immagini:* più grandi di come si vedono, in JPG/PNG invece di WebP/AVIF, sopra i 200 KB, lontane ma caricate subito, senza larghezza e altezza, immagine principale in lazy o senza `fetchpriority`;
@@ -140,7 +142,7 @@ Fa a botte con l’omino del jetpack (lo puoi comandare tu col mouse: pugni, pis
 
 ```
 mascot.js            tutto Nimblu: disegno su canvas, movimento, chat, controlli UX / SEO / GEO / AEO / non vedenti, vista telefono
-estensione-nimblu/   estensione Chrome (Manifest V3): content script, popup, service worker, offscreen per l’AI
+estensione-nimblu/   estensione Chrome (Manifest V3): content script, popup, service worker, offscreen per l’AI, caratteri in fonts/
 nimblu-app/          versione «animaletto da tasca» per il telefono (PWA)
 demo/                pagina demo con errori lasciati apposta
 index.html           pagina del progetto con i segnalibri
@@ -159,3 +161,5 @@ Una pagina dove Nimblu sbaglia, un controllo che manca, un’idea: apri una [iss
 ## Licenza
 
 [MIT](LICENSE): puoi usare, modificare e ridistribuire il codice, citando l’autore.
+
+I caratteri dell’interfaccia, Fredoka e Nunito, sono in `estensione-nimblu/fonts/` con la loro licenza [SIL Open Font License](estensione-nimblu/fonts/OFL-Nunito.txt): stanno dentro l’estensione, così Nimblu non chiama Google Fonts dalle pagine che visiti.

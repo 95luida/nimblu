@@ -145,13 +145,15 @@
 <footer>Pagina di prova — nessun sito reale è stato maltrattato.</footer>
 
 <script src="stickman.js?v=5"></script>
-<script src="mascot.js?v=39"></script>
+<script src="mascot.js?v=40"></script>
 <script>
   function setup(src, bmId, playId) {
     var bm = document.getElementById(bmId);
-    bm.href = 'javascript:' + encodeURIComponent('(' + src.toString() + ')()');
+    // caratteri e faccino di Nimblu arrivano dalla cartella dell'estensione su questo stesso sito
+    var opts = src === window.__MASCOT_SRC ? { assets: new URL('estensione-nimblu/', location.href).href } : undefined;
+    bm.href = 'javascript:' + encodeURIComponent('(' + src.toString() + ')(' + (opts ? JSON.stringify(opts) : '') + ')');
     bm.addEventListener('click', function (e) { e.preventDefault(); this.textContent = '↑ Trascinami nei preferiti'; });
-    document.getElementById(playId).addEventListener('click', function () { this.blur(); src(); });
+    document.getElementById(playId).addEventListener('click', function () { this.blur(); src(opts); });
   }
   setup(window.__SM_SRC, 'bm', 'play');
   setup(window.__MASCOT_SRC, 'bm-mascot', 'play-mascot');

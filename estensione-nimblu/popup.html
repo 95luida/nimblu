@@ -4,52 +4,71 @@
 <meta charset="utf-8">
 <title>Nimblu</title>
 <style>
-  :root { --ink:#22314f; --muted:#5b6f96; --bg:#f5f8fd; --line:#c9d6ee; --on:#4f74b3; --off:#cfd8e6; --ok:#2f9e6a; --warn:#c77a12; }
+  /* stile «laghetto», lo stesso del menu e del pannello sulla pagina (caratteri in fonts/) */
+  @font-face { font-family:"Nimblu Display"; src:url("fonts/fredoka.woff2") format("woff2"); font-weight:300 700; font-display:swap; }
+  @font-face { font-family:"Nimblu Text"; src:url("fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+  :root { --ink:#22314f; --deep:#1d3566; --deep2:#132647; --muted:#5a6a86; --bg:#fff8ef; --soft:#dff1fb; --line:rgba(29,53,102,.13); --line2:rgba(29,53,102,.24);
+    --on:#3f68bd; --on2:#2f5199; --off:#cdd9ea; --coral:#f2897b; --coral2:#e46e60; --ok:#2f9e6a; --warn:#c77a12;
+    --ft:"Nimblu Text",Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; --fd:"Nimblu Display",Fredoka,"Nimblu Text",system-ui,sans-serif;
+    --sh:0 3px 0 rgba(29,53,102,.12); --out:cubic-bezier(.22,1,.36,1); }
   * { box-sizing:border-box; }
-  body { margin:0; width:300px; padding:14px; background:var(--bg); color:var(--ink); font:500 13px/1.4 system-ui,-apple-system,sans-serif; }
-  header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  header img { width:40px; height:40px; }
-  h1 { margin:0; font-size:16px; }
-  h2 { margin:14px 0 6px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  header p { margin:0; color:var(--muted); font-size:12px; }
-  label.row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line); cursor:pointer; }
-  .row span small { display:block; color:var(--muted); font-size:11px; }
+  [hidden] { display:none !important; }
+  body { margin:0; width:320px; background:var(--bg); color:var(--ink); font:600 13px/1.4 var(--ft); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 14px 13px; background:linear-gradient(180deg,#eef8fd,var(--soft)); border-bottom:1.5px solid rgba(29,53,102,.1); }
+  header img { width:48px; height:48px; filter:drop-shadow(0 3px 0 rgba(29,53,102,.16)); }
+  h1 { margin:0; font:600 23px/1 var(--fd); color:var(--deep); }
+  header p { margin:4px 0 0; color:var(--muted); font-size:12px; line-height:1.3; }
+  main { padding:13px 14px 14px; }
+  h2 { margin:18px 2px 7px; font:800 10.5px/1.3 var(--ft); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+  .card, .ai { background:#fff; border-radius:16px; box-shadow:var(--sh); }
+  .card { padding:1px 12px; }
+  .card + .card, .ai + .card { margin-top:9px; }
+  label.row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); cursor:pointer; font-weight:700; }
+  .card label.row:first-child { border-top:0; }
+  .row span small { display:block; color:var(--muted); font-size:11.5px; font-weight:600; line-height:1.35; margin-top:1px; }
   #host { word-break:break-all; }
-  input[type=checkbox] { appearance:none; flex:none; width:36px; height:20px; border-radius:999px; background:var(--off); position:relative; cursor:pointer; transition:background .15s; margin:0; }
-  input[type=checkbox]::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  input[type=checkbox] { appearance:none; flex:none; width:40px; height:23px; border-radius:999px; background:var(--off); position:relative; cursor:pointer; transition:background-color .18s; margin:0; }
+  input[type=checkbox]::after { content:""; position:absolute; top:2.5px; left:2.5px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .22s cubic-bezier(.34,1.56,.64,1); box-shadow:0 1px 2px rgba(29,53,102,.3); }
   input[type=checkbox]:checked { background:var(--on); }
-  input[type=checkbox]:checked::after { transform:translateX(16px); }
+  input[type=checkbox]:checked::after { transform:translateX(17px); }
   input[type=checkbox]:focus-visible { outline:2px solid var(--on); outline-offset:2px; }
-  .ai { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .status { display:flex; align-items:center; gap:8px; font-weight:600; }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--off); flex:none; }
+  .ai { padding:11px 12px; }
+  .status { display:flex; align-items:center; gap:8px; font-weight:800; color:var(--deep); }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--off); flex:none; }
   .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.no { background:#d64545; }
-  .ai p { margin:4px 0 0; color:var(--muted); font-size:12px; }
-  button { font:600 12px/1.2 system-ui,-apple-system,sans-serif; border:0; border-radius:9px; padding:8px 10px; cursor:pointer; }
+  .ai p { margin:5px 0 0; color:var(--muted); font-size:12px; }
+  button { font:800 12.5px/1.2 var(--ft); border:0; border-radius:12px; padding:9px 10px; cursor:pointer; transition:transform .16s var(--out), box-shadow .16s var(--out); }
   button:focus-visible { outline:2px solid var(--on); outline-offset:2px; }
-  .primary { background:var(--on); color:#fff; margin-top:8px; width:100%; }
-  .primary:disabled { opacity:.6; cursor:default; }
-  .check { margin:0 0 6px; text-align:left; padding:10px 12px; font-size:12.5px; }
-  .check.mob { background:#2d3e63; }
-  .check:hover { filter:brightness(1.08); }
-  #checkNote { margin:2px 0 6px; }
-  .fight { background:#fde4e4; color:#8a1c24; margin:4px 0 2px; }
-  .fight:hover { background:#f9cfcf; }
-  #fightNote { margin:4px 0 0; }
-  .ghost { background:transparent; color:var(--muted); padding:4px 6px; }
-  ul { list-style:none; margin:0; padding:0; max-height:150px; overflow:auto; }
-  li { display:flex; align-items:flex-start; gap:6px; padding:5px 0; border-top:1px solid var(--line); font-size:12px; }
+  .primary { display:block; width:100%; margin-top:9px; background:var(--on); color:#fff; box-shadow:0 3px 0 var(--on2); }
+  .primary:hover { transform:translateY(-1px); box-shadow:0 4px 0 var(--on2); }
+  .primary:active { transform:translateY(2px); box-shadow:0 1px 0 var(--on2); }
+  .primary:disabled { opacity:.6; cursor:default; transform:none; }
+  .check { margin:0 0 10px; padding:11px 12px; border-radius:14px; font:600 14.5px/1.25 var(--fd); text-align:center; background:var(--coral); color:var(--deep); box-shadow:0 4px 0 var(--coral2); }
+  .check:hover { box-shadow:0 5px 0 var(--coral2); }
+  .check:active { transform:translateY(3px); box-shadow:0 1px 0 var(--coral2); }
+  .check.mob { margin-bottom:14px; font-size:13.5px; background:var(--deep); color:#fff; box-shadow:0 4px 0 var(--deep2); }
+  .check.mob:hover { box-shadow:0 5px 0 var(--deep2); }
+  .check.mob:active { box-shadow:0 1px 0 var(--deep2); }
+  #checkNote { margin:-4px 2px 12px; }
+  .fight { margin:11px 0 2px; background:#ffe6e1; color:#a02d22; box-shadow:0 3px 0 rgba(160,45,34,.18); }
+  .fight:hover { box-shadow:0 4px 0 rgba(160,45,34,.22); }
+  .fight:active { box-shadow:0 1px 0 rgba(160,45,34,.18); }
+  #fightNote { margin:8px 2px 0; }
+  .ghost { background:transparent; color:var(--on); padding:4px 6px; box-shadow:none; }
+  ul { list-style:none; margin:0; padding:0; max-height:150px; overflow:auto; scrollbar-width:thin; }
+  li { display:flex; align-items:flex-start; gap:6px; padding:6px 2px; border-top:1px solid var(--line); font-size:12px; }
   li span { flex:1; }
-  li button { background:transparent; color:var(--muted); padding:0 4px; font-size:14px; }
-  .empty { color:var(--muted); font-size:12px; margin:0; }
+  li button { background:transparent; color:var(--muted); padding:0 4px; font-size:14px; box-shadow:none; }
+  .empty { color:var(--muted); font-size:12px; margin:0 2px; }
   .memhead { display:flex; justify-content:space-between; align-items:baseline; }
-  #note { margin:12px 0 0; color:var(--muted); font-size:12px; }
-  .psil { display:block; font-weight:600; margin:0 0 6px; }
-  .psil small { display:block; color:var(--muted); font-size:11px; font-weight:500; }
-  #psiKey { width:100%; font:500 12px/1.2 ui-monospace,Menlo,monospace; padding:7px 8px; border:1.5px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
-  #psiKey:focus { outline:none; border-color:var(--on); }
-  #psiInfo { margin:6px 0 0; color:var(--muted); font-size:11.5px; }
-  #psiInfo a { color:var(--on); }
+  #note { margin:16px 2px 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+  .psil { display:block; font-weight:800; color:var(--deep); margin:0 0 7px; }
+  .psil small { display:block; color:var(--muted); font-size:11.5px; font-weight:600; margin-top:1px; }
+  #psiKey { width:100%; font:500 12px/1.2 ui-monospace,Menlo,monospace; padding:8px 10px; border:1.5px solid var(--line2); border-radius:12px; background:#fff; color:var(--ink); transition:border-color .16s, box-shadow .16s; }
+  #psiKey:focus { outline:none; border-color:var(--on); box-shadow:0 0 0 3px rgba(63,104,189,.18); }
+  #psiInfo { margin:7px 0 0; color:var(--muted); font-size:11.5px; }
+  #psiInfo a { color:var(--on); font-weight:800; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -57,11 +76,13 @@
     <img src="icon128.png" alt="">
     <div><h1>Nimblu</h1><p>La creatura del laghetto delle tue pagine</p></div>
   </header>
+  <main>
 
   <button class="primary check" id="check">🔍 Controlla la pagina: UX, SEO, velocità, GEO, AEO e non vedenti</button>
   <button class="primary check mob" id="checkMob">📱 Controlla come si vede da telefono</button>
   <p class="empty" id="checkNote" hidden></p>
 
+  <div class="card">
   <label class="row" for="on"><span>Attivo su tutti i siti</span><input type="checkbox" id="on"></label>
   <label class="row" for="talk"><span>Chiacchiere<small>Frasi che dice di sua iniziativa</small></span><input type="checkbox" id="talk"></label>
   <label class="row" for="ux"><span>Consigli UX automatici<small>Ogni tanto segnala problemi della pagina</small></span><input type="checkbox" id="ux"></label>
@@ -69,6 +90,7 @@
   <label class="row" for="noGlass"><span>Non saltare sullo schermo<small>Nelle corse pazze non si tuffa più verso di te contro il vetro</small></span><input type="checkbox" id="noGlass"></label>
   <label class="row" for="wpAuto"><span>Spacca la barra di WordPress<small>La toglie da solo su ogni pagina; per rimetterla scrivigli "rimetti la barra"</small></span><input type="checkbox" id="wpAuto"></label>
   <label class="row" id="siteRow" for="site"><span>Nascondi su questo sito<small id="host"></small><small>I controlli restano qui sopra</small></span><input type="checkbox" id="site"></label>
+  </div>
   <button class="primary fight" id="fight">🥊 Fai entrare l'omino</button>
   <p class="empty" id="fightNote" hidden></p>
 
@@ -78,8 +100,10 @@
     <p id="aiInfo">Gemini Nano, integrato in Chrome: gira sul tuo computer, gratis e senza inviare i messaggi online.</p>
     <button class="primary" id="aiGet" hidden>Scarica e attiva</button>
   </div>
+  <div class="card">
   <label class="row" for="aiOn"><span>Risponde con l'AI<small>Altrimenti usa le risposte già scritte</small></span><input type="checkbox" id="aiOn"></label>
   <label class="row" for="aiPage"><span>Può leggere la pagina<small>Per commentarla quando glielo chiedi</small></span><input type="checkbox" id="aiPage"></label>
+  </div>
 
   <h2>PageSpeed di Google</h2>
   <div class="ai">
@@ -96,6 +120,7 @@
   <p class="empty" id="logInfo">Ancora nessun messaggio.</p>
 
   <p id="note">Sulla pagina, clicca Nimblu per il menu e la chat. Se lo nascondi o lo spegni, i controlli della pagina restano qui sopra.</p>
+  </main>
   <script src="ai-core.js"></script>
   <script src="popup.js"></script>
 </body>
