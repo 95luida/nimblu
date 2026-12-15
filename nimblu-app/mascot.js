@@ -4175,17 +4175,21 @@ window.__MASCOT_SRC = function (opts) {
   // π/2 = di fronte, -π/2 = di spalle) e si proietta sullo schermo: così sta di 3/4, si gira con continuità
   // e ogni posa è una miscela morbida di parametri (in piedi, seduto, acquattato, stiracchiato...).
   // Coordinate locali in unità di r: x in avanti, y in basso, z verso chi guarda; origine a terra sotto il corpo.
-  var BLUE = '#7292c9', BLUE_L = '#a8bfe5', BLUE_D = '#5c7ab1', SPOT = '#4a65a0', SPOT_L = '#8fa7d7';
-  var CREAM = '#f7eddc', CREAM_D = '#ead7bb', PINK = '#ec8f86', PINK_L = '#f9cbc1';
-  var INK = '#2b3b61', EYE = '#1b2036', MOUTH = '#8a3440', TONGUE = '#f08a8f', OUTW = 2.2;
+  // i colori sono quelli dell'illustrazione: azzurro cielo, crema chiara, branchie salmone
+  var BLUE = '#8ab4ea', BLUE_L = '#b4d4f6', BLUE_D = '#6f9bd8', SPOT = '#5b89c9', SPOT_L = '#7fa9e0';
+  var CREAM = '#fcf2dd', CREAM_D = '#f1ddbd', PINK = '#f79d8e', PINK_L = '#fdd0c4';
+  var LIMB = '#9cc2f1', LIMB_D = '#7fabe4';
+  var INK = '#263563', EYE = '#17161f', MOUTH = '#a04248', TONGUE = '#f9a59a', OUTW = 1.75;
   // contorno morbido, come a matita/acquerello: alone chiaro sfumato e linea sottile un po' trasparente
-  var INK_HALO = 'rgba(43,59,97,.2)', INK_LINE = 'rgba(48,62,102,.8)';
+  var INK_HALO = 'rgba(38,53,99,.12)', INK_LINE = 'rgba(38,53,99,.86)';
   function inkStroke(w) { ctx.lineWidth = w * 1.8; ctx.strokeStyle = INK_HALO; ctx.stroke(); ctx.lineWidth = w; ctx.strokeStyle = INK_LINE; ctx.stroke(); }
-  var SKULL = [0.86, 0.72, 0.98], MUZ_C = [0.36, 0.22, 0], MUZ_R = [0.52, 0.44, 0.74];
+  var SKULL = [0.86, 0.75, 0.98], MUZ_C = [0.36, 0.22, 0], MUZ_R = [0.52, 0.44, 0.74];
   var JAW_C = [0.42, 0.56, 0], JAW_R = [0.74, 0.42, 0.88];
   var HIPS_C = [0.05, -0.12, 0], HIPS_R = [0.58, 0.54, 0.54], CHEST_C = [0.6, -0.17, 0], CHEST_R = [0.58, 0.58, 0.58];
   var BELLY_C = [0.5, 0.13, 0], BELLY_R = [0.82, 0.4, 0.44];
-  var HEAD_AT = [1.3, -0.9, 0], TAIL_AT = [-0.42, -0.12, 0], HIP_J = [0.04, 0.1], SH_J = [0.72, 0.1];
+  // HEAD_K: quanto la testa è ingrandita rispetto al corpo (tutto quello che sta sulla testa cresce con lei)
+  var SMILE = 0.5, SMILE_IN = { idle: 1, walk: 1, vwalk: 1, front: 1, sit: 1, stand: 1, turn: 1, dance: 1 };
+  var HEAD_K = 1.16, HEAD_AT = [1.34, -0.99, 0], TAIL_AT = [-0.42, -0.12, 0], HIP_J = [0.04, 0.1], SH_J = [0.72, 0.1];
   // quattro branchie per lato, a ventaglio come nel disegno: attacco sul cranio, direzione, lunghezza, larghezza,
   // curvatura (verso l'alto della testa). Le due in alto salgono quasi dritte, le altre si aprono di lato e in basso.
   var GILLS = [
@@ -4195,12 +4199,11 @@ window.__MASCOT_SRC = function (opts) {
     { b: [-0.2, 0.24, 0.93], d: [-0.5, 0.6, 0.66], L: 0.9, w: 0.25, bend: 0.1 }
   ];
   // macchie: direzione sulla superficie, raggi, tono chiaro
-  var HEAD_SPOTS = [[-0.05, -1, 0.12, 0.17, 0.1, 0], [0.28, -0.9, -0.28, 0.12, 0.075, 1], [-0.42, -0.82, 0.36, 0.11, 0.065, 0], [0.4, -0.82, 0.36, 0.07, 0.05, 1],
-    [-0.55, -0.62, -0.42, 0.1, 0.06, 0], [-0.2, -0.88, -0.48, 0.075, 0.05, 1], [0.12, -0.72, 0.62, 0.06, 0.04, 0], [-0.62, -0.5, 0.5, 0.07, 0.045, 1]];
+  var HEAD_SPOTS = [[-0.05, -1, 0.12, 0.18, 0.105, 0], [0.28, -0.9, -0.28, 0.12, 0.075, 0], [-0.42, -0.82, 0.36, 0.11, 0.065, 0], [0.38, -0.84, 0.34, 0.085, 0.055, 0],
+    [-0.55, -0.62, -0.42, 0.1, 0.06, 0]];
   var BODY_SPOTS = [ // 0 anca / 1 petto
-    [0, [-0.1, -1, 0.1], 0.15, 0.08, 0], [0, [-0.5, -0.8, 0.3], 0.1, 0.06, 0], [0, [0.2, -0.9, -0.35], 0.09, 0.055, 1], [0, [-0.7, -0.5, -0.4], 0.08, 0.05, 1],
-    [0, [-0.3, -0.55, 0.75], 0.08, 0.05, 0], [1, [0.1, -1, -0.1], 0.12, 0.07, 0], [1, [0.3, -0.85, 0.4], 0.08, 0.05, 1], [1, [-0.2, -0.7, 0.65], 0.07, 0.045, 0],
-    [1, [0, -0.8, -0.55], 0.08, 0.05, 1], [0, [-0.85, -0.3, 0.35], 0.06, 0.04, 0]
+    [0, [-0.1, -1, 0.1], 0.15, 0.08, 0], [0, [-0.5, -0.8, 0.3], 0.1, 0.06, 0], [0, [0.2, -0.9, -0.35], 0.09, 0.055, 1],
+    [0, [-0.3, -0.55, 0.75], 0.08, 0.05, 0], [1, [0.1, -1, -0.1], 0.12, 0.07, 0], [1, [0.3, -0.85, 0.4], 0.08, 0.05, 1]
   ];
   var TAIL_HU = [0.32, 0.37, 0.41, 0.42, 0.39, 0.33, 0.23, 0.09], TAIL_HL = [0.27, 0.31, 0.34, 0.34, 0.32, 0.27, 0.19, 0.07];
 
@@ -4220,9 +4223,10 @@ window.__MASCOT_SRC = function (opts) {
   function nrm3(a) { var m = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / m, a[1] / m, a[2] / m]; }
   // sistema di riferimento: origine o, ruotato di a nel piano x-y (beccheggio) e di yw attorno alla verticale
   // (serve alla testa per voltarsi da sola, per esempio a guardarti da sopra la spalla mentre si arrampica)
-  function basis(o, a, yw) {
+  function basis(o, a, yw, k) {
     var c = Math.cos(a), s = Math.sin(a), cy = Math.cos(yw || 0), sy = Math.sin(yw || 0);
-    function rot(p) { var x = p[0] * c - p[1] * s, y = p[0] * s + p[1] * c, z = p[2]; return [x * cy - z * sy, y, x * sy + z * cy]; }
+    k = k || 1;
+    function rot(p) { var x = (p[0] * c - p[1] * s) * k, y = (p[0] * s + p[1] * c) * k, z = p[2] * k; return [x * cy - z * sy, y, x * sy + z * cy]; }
     return {
       a: a,
       pt: function (p) { var q = rot(p); return [o[0] + q[0], o[1] + q[1], o[2] + q[2]]; },
@@ -4298,19 +4302,20 @@ window.__MASCOT_SRC = function (opts) {
       ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(43,59,97,.85)'; ctx.stroke();
     } else {
       inT(T, function () {
-        ctx.beginPath(); ctx.arc(0, 0, 1.1, 0, Math.PI * 2); ctx.fillStyle = '#fbf3e6'; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, 1.1, 0, Math.PI * 2); ctx.fillStyle = '#fdf6ea'; ctx.fill();
         ctx.save(); ctx.clip();
-        // iride scura che riempie quasi tutto l'occhio: nera in alto, marrone caldo in basso
-        var g = ctx.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, '#2b2129'); g.addColorStop(0.55, '#3f2c2f'); g.addColorStop(1, '#8c5c46');
-        ctx.beginPath(); ctx.ellipse(gx, gy + 0.03, 0.97, 1.02, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-        ctx.beginPath(); ctx.ellipse(gx, gy + 0.6, 0.58, 0.28, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(200,135,100,.3)'; ctx.fill();
-        ctx.beginPath(); ctx.ellipse(gx + 0.27, gy - 0.36, 0.34, 0.38, 0, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-        ctx.beginPath(); ctx.arc(gx - 0.34, gy + 0.38, 0.13, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+        // iride che riempie tutto l'occhio: quasi nera in alto, marrone caldo in fondo
+        var g = ctx.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, '#17161f'); g.addColorStop(0.6, '#2b2027'); g.addColorStop(1, '#70493a');
+        ctx.beginPath(); ctx.ellipse(gx, gy + 0.02, 1.07, 1.1, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(gx, gy + 0.64, 0.6, 0.27, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(206,142,108,.3)'; ctx.fill();
+        // due luci, grande in alto e piccola in basso
+        ctx.beginPath(); ctx.ellipse(gx + 0.28, gy - 0.4, 0.37, 0.41, 0, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+        ctx.beginPath(); ctx.arc(gx - 0.36, gy + 0.4, 0.15, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
         if (kind === 'half') { ctx.fillStyle = BLUE; ctx.fillRect(-1.3, -1.3, 2.6, 1.2); }
         ctx.restore();
       });
       ctx.beginPath(); inT(T, function () { ctx.arc(0, 0, 1.1, 0, Math.PI * 2); });
-      ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(43,59,97,.45)'; ctx.stroke();
+      ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(30,38,76,.5)'; ctx.stroke();
       if (kind === 'half') { ctx.beginPath(); inT(T, function () { ctx.moveTo(-1.1, -0.1); ctx.quadraticCurveTo(0, 0.05, 1.1, -0.1); }); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
     }
     ctx.restore();
@@ -4325,8 +4330,8 @@ window.__MASCOT_SRC = function (opts) {
   function drawMouth(FH, o) {
     var N = 16, up = [], lo = [], i0 = -1, i1 = -1, open = o.open, r = VY.r, i;
     for (i = 0; i <= N; i++) {
-      var t = -1 + 2 * i / N, th = t * 1.08, yy = 0.2 + 0.15 * (1 - Math.pow(Math.abs(t), 1.4)), a = muzPt(FH, th, yy);
-      up.push(a.q); lo.push(muzPt(FH, th, yy + open * 0.3 * (1 - t * t)).q);
+      var t = -1 + 2 * i / N, th = t * 0.72, yy = 0.19 + 0.19 * (1 - Math.pow(Math.abs(t), 1.5)), a = muzPt(FH, th, yy);
+      up.push(a.q); lo.push(muzPt(FH, th, yy + open * 0.4 * Math.pow(1 - t * t, 0.8)).q);
       if (a.f > 0.03) { if (i0 < 0) i0 = i; i1 = i; }
     }
     if (i0 < 0 || i1 - i0 < 2) return;
@@ -4339,12 +4344,14 @@ window.__MASCOT_SRC = function (opts) {
       ctx.save(); ctx.clip();
       var m = Math.floor(n / 2), tc = [mix(U[m][0], Lo[m][0], 0.72), mix(U[m][1], Lo[m][1], 0.72)];
       var span = Math.hypot(U[n - 1][0] - U[0][0], U[n - 1][1] - U[0][1]);
-      ellipse(tc[0], tc[1], span * 0.24, Math.max(1, Math.abs(Lo[m][1] - U[m][1]) * 0.42), TONGUE);
+      ellipse(tc[0], tc[1] + Math.abs(Lo[m][1] - U[m][1]) * 0.1, span * 0.3, Math.max(1, Math.abs(Lo[m][1] - U[m][1]) * 0.5), TONGUE);
       ctx.restore();
-      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(43,59,97,.8)'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(U[0][0], U[0][1]); smoothThrough(U, 1);
+      ctx.lineTo(R2[0][0], R2[0][1]); smoothThrough(R2, 1); ctx.closePath();
+      ctx.lineWidth = 1.15; ctx.strokeStyle = 'rgba(38,53,99,.8)'; ctx.stroke();
     } else {
       ctx.beginPath(); ctx.moveTo(U[0][0], U[0][1]); smoothThrough(U, 1);
-      ctx.lineWidth = 1.35; ctx.strokeStyle = 'rgba(43,59,97,.78)'; ctx.stroke();
+      ctx.lineWidth = 1.25; ctx.strokeStyle = 'rgba(38,53,99,.8)'; ctx.stroke();
     }
     // angoli della bocca all'insù
     [[i0 === 0, U[0], U[1]], [i1 === N, U[n - 1], U[n - 2]]].forEach(function (c) {
@@ -4384,20 +4391,20 @@ window.__MASCOT_SRC = function (opts) {
       ctx.save(); ctx.rotate(pt[0]);
       var l = L * pt[1], ww = w * pt[2] * 1.12;
       ctx.beginPath(); var Y = feather(l, ww, bend, pt[3]);
-      ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(150,70,90,.16)'; ctx.stroke(); // alone morbido
-      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(120,58,80,.62)'; ctx.stroke();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(170,80,90,.1)'; ctx.stroke(); // alone morbido
+      ctx.lineWidth = 1.05; ctx.strokeStyle = 'rgba(160,72,84,.62)'; ctx.stroke();
       var g = ctx.createLinearGradient(0, 0, l, 0);
-      g.addColorStop(0, '#9fb6e3'); g.addColorStop(0.18, '#d99aa6'); g.addColorStop(0.38, '#ee8a80'); g.addColorStop(0.8, '#f29a8e'); g.addColorStop(1, '#f9c2b8');
+      g.addColorStop(0, '#aed0f2'); g.addColorStop(0.2, '#eab0ae'); g.addColorStop(0.4, '#f79c8d'); g.addColorStop(0.8, '#f9a899'); g.addColorStop(1, '#fdd2c6');
       ctx.fillStyle = g; ctx.fill();
       if (pt[4]) { ctx.fillStyle = 'rgba(120,80,130,.12)'; ctx.fill(); } // quella dietro un po' più scura
       if (shade) { ctx.fillStyle = 'rgba(70,55,115,.16)'; ctx.fill(); }
       ctx.save(); ctx.clip();
       // bordo appena più acceso, come l'acquerello che si raccoglie ai margini
-      ctx.lineWidth = Math.max(2, ww * 0.45); ctx.strokeStyle = 'rgba(222,96,96,.2)'; ctx.stroke();
+      ctx.lineWidth = Math.max(2, ww * 0.45); ctx.strokeStyle = 'rgba(236,110,100,.15)'; ctx.stroke();
       // fascia azzurra al centro della foglia, dalla base verso la punta (come nel disegno)
       ctx.beginPath(); feather(l * 0.66, ww * 0.4, bend * 0.8, pt[3] + 0.6);
       var gb = ctx.createLinearGradient(0, 0, l * 0.66, 0);
-      gb.addColorStop(0, '#93acdf'); gb.addColorStop(0.55, 'rgba(150,176,226,.9)'); gb.addColorStop(1, 'rgba(160,184,232,0)');
+      gb.addColorStop(0, '#a6c8f0'); gb.addColorStop(0.55, 'rgba(170,202,240,.85)'); gb.addColorStop(1, 'rgba(176,206,242,0)');
       ctx.fillStyle = gb; ctx.fill();
       // barbe della piuma: tratti chiari dalla venatura verso la punta
       ctx.lineCap = 'round';
@@ -4405,12 +4412,12 @@ window.__MASCOT_SRC = function (opts) {
         var x = l * i / 10, y = Y(x), hw = ww * (0.22 + 0.86 * Math.sin(Math.PI * Math.pow(x / l, 1.3)));
         ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l * 0.08, y - hw * 0.5, x + l * 0.16, y - hw * 0.95);
         ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l * 0.08, y + hw * 0.5, x + l * 0.16, y + hw * 0.95);
-        ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(255,238,232,.17)'; ctx.stroke();
+        ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(255,240,235,.1)'; ctx.stroke();
       }
       // venatura centrale e riflesso morbido
       ctx.beginPath(); ctx.moveTo(l * 0.05, Y(l * 0.05));
       for (var k = 2; k <= 9; k++) ctx.lineTo(l * k / 10, Y(l * k / 10));
-      ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(190,90,100,.18)'; ctx.stroke();
+      ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(200,96,100,.14)'; ctx.stroke();
       ctx.beginPath(); ctx.ellipse(l * 0.55, Y(l * 0.55) - ww * 0.42, l * 0.3, ww * 0.24, 0, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,240,236,.3)'; ctx.fill();
       ctx.restore();
@@ -4421,7 +4428,7 @@ window.__MASCOT_SRC = function (opts) {
   function capsule(a, b, w, col) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.stroke(); }
   // zampa: coscia tonda (dietro), due segmenti morbidi e piede a manopola con tre ditini
   function drawLeg(L) {
-    var r = VY.r, col = L.far ? BLUE_D : BLUE, pA = pj(L.A), pK = pj(L.K), pF = pj(L.F);
+    var r = VY.r, col = L.far ? LIMB_D : LIMB, pA = pj(L.A), pK = pj(L.K), pF = pj(L.F);
     var w1 = (L.hind ? 0.38 : 0.33) * r, w2 = (L.hind ? 0.33 : 0.31) * r, pw = L.arm ? 1 - 0.3 * L.arm : 1;
     var FF = basis(L.F, L.fp), thigh = L.hind && !L.tuck ? ell(basis(L.A, L.ta), [0.02, 0.04, 0], [0.3, 0.29, 0.2]) : null;
     var foot = [ell(FF, [0.07 * pw, -0.05 * pw, 0], [0.17 * pw, 0.1 * pw, 0.16 * pw])], toes = [];
@@ -4477,7 +4484,7 @@ window.__MASCOT_SRC = function (opts) {
     ctx.beginPath(); ctx.moveTo(mid[0][0], mid[0][1]);
     smoothThrough(mid.concat([tip], bot.slice().reverse()), 1); ctx.closePath();
     var p0 = pj(sp[0]), pN = pj(sp[N]);
-    ctx.fillStyle = lin(p0[0], p0[1], pN[0], pN[1], 'rgba(246,221,198,.95)', 'rgba(236,143,134,.95)'); ctx.fill();
+    ctx.fillStyle = lin(p0[0], p0[1], pN[0], pN[1], 'rgba(252,232,207,.96)', 'rgba(246,166,152,.96)'); ctx.fill();
     // bordo superiore più chiaro, macchie
     ctx.beginPath(); ctx.moveTo(top[0][0], top[0][1]); smoothThrough(top.concat([tip]), 1);
     ctx.lineWidth = 0.09 * r; ctx.strokeStyle = 'rgba(214,228,248,.55)'; ctx.stroke();
@@ -4502,7 +4509,7 @@ window.__MASCOT_SRC = function (opts) {
       ctx.globalAlpha = ba; ctx.beginPath(); ellPath(be);
       ctx.fillStyle = lin(0, be.y - be.ry, 0, be.y + be.ry, CREAM, CREAM_D); ctx.fill(); ctx.globalAlpha = 1;
     }
-    spotOn(surf(FT, HIPS_C, HIPS_R, [-0.2, 0.45, 0.85]), 0.5, 0.2, 'rgba(55,80,135,.14)');
+    spotOn(surf(FT, HIPS_C, HIPS_R, [-0.2, 0.45, 0.85]), 0.5, 0.2, 'rgba(50,95,170,.13)');
     spotOn(surf(FT, CHEST_C, CHEST_R, [0, -1, 0.35]), 0.42, 0.13, 'rgba(255,255,255,.2)');
     BODY_SPOTS.forEach(function (s) { spotOn(surf(FT, s[0] ? CHEST_C : HIPS_C, s[0] ? CHEST_R : HIPS_R, s[1]), s[2], s[3], s[4] ? SPOT_L : SPOT); });
     ctx.restore();
@@ -4522,15 +4529,16 @@ window.__MASCOT_SRC = function (opts) {
       ctx.globalAlpha = ja; ctx.beginPath(); ellPath(je);
       ctx.fillStyle = lin(0, je.y - je.ry, 0, je.y + je.ry, CREAM, CREAM_D); ctx.fill(); ctx.globalAlpha = 1;
     }
-    spotOn(surf(FH, O, SKULL, [-0.45, 0.45, 0.75]), 0.4, 0.2, 'rgba(55,80,135,.13)');
-    spotOn(surf(FH, O, SKULL, [-0.45, 0.45, -0.75]), 0.4, 0.2, 'rgba(55,80,135,.13)');
-    spotOn(surf(FH, O, SKULL, [0.1, -1, 0.3]), 0.42, 0.16, 'rgba(255,255,255,.24)');
-    HEAD_SPOTS.forEach(function (h) { spotOn(surf(FH, O, SKULL, h), h[3], h[4], h[5] ? SPOT_L : SPOT); });
-    [1, -1].forEach(function (z) { spotOn(surf(FH, O, SKULL, [0.6, 0.3, 0.76 * z]), 0.17, 0.1, o.blush ? 'rgba(236,143,134,.85)' : 'rgba(236,143,134,.5)'); });
-    [-1, 1].forEach(function (z) { drawEye(surf(FH, O, SKULL, [0.8, -0.12, 0.58 * z]), 0.195 * o.bigEye, 0.245 * o.bigEye, o); });
+    var K = HEAD_K;
+    spotOn(surf(FH, O, SKULL, [-0.45, 0.45, 0.75]), 0.4 * K, 0.2 * K, 'rgba(50,95,170,.12)');
+    spotOn(surf(FH, O, SKULL, [-0.45, 0.45, -0.75]), 0.4 * K, 0.2 * K, 'rgba(50,95,170,.12)');
+    spotOn(surf(FH, O, SKULL, [0.1, -1, 0.3]), 0.42 * K, 0.16 * K, 'rgba(255,255,255,.24)');
+    HEAD_SPOTS.forEach(function (h) { spotOn(surf(FH, O, SKULL, h), h[3] * K, h[4] * K, h[5] ? SPOT_L : SPOT); });
+    [1, -1].forEach(function (z) { spotOn(surf(FH, O, SKULL, [0.6, 0.32, 0.76 * z]), 0.21 * K, 0.125 * K, o.blush ? 'rgba(248,142,128,.92)' : 'rgba(250,165,148,.74)'); });
+    [-1, 1].forEach(function (z) { drawEye(surf(FH, O, SKULL, [0.8, -0.1, 0.58 * z]), 0.2 * HEAD_K * o.bigEye, 0.25 * HEAD_K * o.bigEye, o); });
     [-1, 1].forEach(function (z) {
       var s = surf(FH, MUZ_C, MUZ_R, [0.92, -0.3, 0.26 * z]);
-      if (s.f > 0.15) { var q = pj(s.p); ellipse(q[0], q[1], 0.022 * VY.r, 0.017 * VY.r, 'rgba(43,59,97,.7)'); }
+      if (s.f > 0.15) { var q = pj(s.p); ellipse(q[0], q[1], 0.022 * K * VY.r, 0.017 * K * VY.r, 'rgba(38,53,99,.62)'); }
     });
     drawMouth(FH, o);
     ctx.restore();
@@ -4550,7 +4558,7 @@ window.__MASCOT_SRC = function (opts) {
     }
     if (o.wiggle) { var wg = Math.sin(frame * 0.6) * o.wiggle; pv[0] += wg * 0.025; pv[2] += wg * 0.08; ta += wg * 0.02; }
     var FT = basis(pv, ta), hc = FT.pt([HEAD_AT[0] + o.hx, HEAD_AT[1] + o.hy, 0]);
-    var FH = basis(hc, ta * 0.25 + o.head, o.headYaw || 0), c2 = pj(hc), roll = o.roll;
+    var FH = basis(hc, ta * 0.25 + o.head, o.headYaw || 0, HEAD_K), c2 = pj(hc), roll = o.roll;
     function rolled(p) {
       if (!roll) return p;
       var c = Math.cos(roll), s = Math.sin(roll), dx = p[0] - c2[0], dy = p[1] - c2[1];
@@ -4624,12 +4632,12 @@ window.__MASCOT_SRC = function (opts) {
     [-1, 1].forEach(function (zs) {
       GILLS.forEach(function (g, gi) {
         var sb = surf(FH, [0, 0, 0], SKULL, [g.b[0], g.b[1], g.b[2] * zs]), dir = nrm3(FH.vec([g.d[0], g.d[1], g.d[2] * zs]));
-        var b2 = rolled(pj(sb.p)), t2 = rolled(pj(add3(sb.p, mul3(dir, g.L))));
+        var b2 = rolled(pj(sb.p)), t2 = rolled(pj(add3(sb.p, mul3(dir, g.L * HEAD_K))));
         var ux = t2[0] - b2[0], uy = t2[1] - b2[1], lm = Math.hypot(ux, uy) || 1, px = -uy / lm, py = ux / lm;
         var upSide = px * upv[0] + py * upv[1] >= 0 ? 1 : -1;
         var fl = (o.flap * (gi % 2 ? 1 : -1) + Math.sin(frame * 0.07 + gi * 1.7 + zs) * 0.05) * lm * upSide;
         var t3 = [t2[0] + px * fl, t2[1] + py * fl], shade = zs < 0 && VY.c > 0.35;
-        parts.push({ d: depth(sb.p), p: 4, f: function () { plume(b2[0], b2[1], t3[0], t3[1], g.w * VY.r, g.bend * upSide, shade); } });
+        parts.push({ d: depth(sb.p), p: 4, f: function () { plume(b2[0], b2[1], t3[0], t3[1], g.w * VY.r * HEAD_K, g.bend * upSide, shade); } });
       });
     });
     parts.sort(function (a, b) { return a.d + a.p * 1e-3 - (b.d + b.p * 1e-3); });
@@ -4850,6 +4858,8 @@ window.__MASCOT_SRC = function (opts) {
       }
     }
     if (M.mode === 'idle' && !vert && Math.sin(frame * 0.013) > 0.97) o.eyes = 'happy';
+    // sorriso a bocca aperta, come nel disegno, quando è tranquillo e sveglio (non in agguato, nascosto o sott'acqua)
+    if (o.open < SMILE && SMILE_IN[M.mode] && !o.curl && !o.hang) o.open = SMILE;
 
     if (o.hang) {
       // appeso: per la collottola (vista di fronte) o aggrappato al puntatore con le zampine (di 3/4)
